@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN IS LIFE - Online Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="page-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>LEARN IS LIFE</h1>
+            </div>
+            <nav>
+                <a href="#" id="dashboard-link" class="nav-link" style="display: none;"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" id="search-nav-link" class="nav-link" style="display: none;"><i class="fas fa-search"></i> Search</a>
+                <a href="#" id="profile-link" class="nav-link" style="display: none;"><i class="fas fa-history"></i> History</a>
+                <a href="#" id="login-link" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="#" id="register-link" class="nav-link"><i class="fas fa-user-plus"></i> Register</a>
+                <a href="#" id="logout-link" class="nav-link" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Auth Section -->
+            <section id="auth-section" class="page-section active">
+                <div id="login-view" class="glass-card">
+                    <h2>Welcome Back!</h2>
+                    <p>Login to access the universe of knowledge.</p>
+                    <form id="login-form">
+                        <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="login-email" placeholder="Email" required></div>
+                        <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="login-password" placeholder="Password" required></div>
+                        <button type="submit">Enter the Library <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+                <div id="register-view" class="glass-card" style="display: none;">
+                     <h2>Join The Elite!</h2>
+                    <p>Create an account to start your journey.</p>
+                    <form id="register-form">
+                         <div class="input-group"><i class="fas fa-user"></i><input type="text" id="register-name" placeholder="Name" required></div>
+                        <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="register-email" placeholder="Email" required></div>
+                        <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="register-password" placeholder="Password" required></div>
+                        <button type="submit">Create Account <i class="fas fa-user-plus"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="page-section">
+                <h2 id="dashboard-welcome"></h2>
+                <div class="summary-container">
+                    <div class="summary-card glass-card">
+                        <i class="fas fa-book-reader icon-borrowed"></i>
+                        <div class="summary-details">
+                            <span class="count" id="borrowed-count">0</span>
+                            <span class="title">Books Borrowed</span>
+                        </div>
+                    </div>
+                    <div class="summary-card glass-card">
+                        <i class="fas fa-exclamation-triangle icon-overdue"></i>
+                        <div class="summary-details">
+                            <span class="count" id="overdue-count">0</span>
+                            <span class="title">Overdue Books</span>
+                        </div>
+                    </div>
+                    <div class="summary-card action-card glass-card" id="dashboard-search-card">
+                        <i class="fas fa-search icon-action"></i>
+                        <div class="summary-details">
+                            <span class="title">Find a New Book</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Book Search Section -->
+            <section id="search-section" class="page-section">
+                <h2><i class="fas fa-search"></i> Find Your Next Book</h2>
+                 <form id="search-form" class="glass-card">
+                    <div class="input-group">
+                        <input type="text" id="query" placeholder="Search by title, author, or ISBN...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </div>
+                </form>
+                <div id="search-results" class="card-container"></div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="page-section">
+                <h2><i class="fas fa-history"></i> ประวัติการยืมของคุณ</h2>
+                <div id="borrow-history" class="card-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 LEARN IS LIFE. Forged in the fires of knowledge.</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
